@@ -1,0 +1,17 @@
+Target Group Name:
+web-servers-tg
+
+Protocol:
+HTTP
+
+Port:
+80
+
+Targets:
+3 EC2 Instances
+
+Health Check:
+Enabled
+
+Health Check Path:
+/health

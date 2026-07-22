@@ -1,0 +1,23 @@
+Protocol:
+HTTP
+
+Path:
+/health
+
+Port:
+80
+
+Interval:
+10 seconds
+
+Timeout:
+5 seconds
+
+Healthy Threshold:
+2
+
+Unhealthy Threshold:
+2
+
+Success Code:
+200
