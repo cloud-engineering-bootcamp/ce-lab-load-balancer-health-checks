@@ -1,0 +1,27 @@
+{
+    "Listeners": [
+        {
+            "ListenerArn": "arn:aws:elasticloadbalancing:us-east-1:829910101871:listener/app/web-alb/002fae904bc4ab73/98d42a6920275bcc",
+            "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:829910101871:loadbalancer/app/web-alb/002fae904bc4ab73",
+            "Port": 80,
+            "Protocol": "HTTP",
+            "DefaultActions": [
+                {
+                    "Type": "forward",
+                    "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:829910101871:targetgroup/web-servers-tg/0ea1a9afe204cc74",
+                    "ForwardConfig": {
+                        "TargetGroups": [
+                            {
+                                "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:829910101871:targetgroup/web-servers-tg/0ea1a9afe204cc74",
+                                "Weight": 1
+                            }
+                        ],
+                        "TargetGroupStickinessConfig": {
+                            "Enabled": false
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
