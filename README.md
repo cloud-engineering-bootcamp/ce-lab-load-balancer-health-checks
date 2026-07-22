@@ -438,14 +438,19 @@ aws elbv2 describe-target-health --target-group-arn $TG_ARN
 Answer in your README:
 
 1. **How does the load balancer know if an instance is healthy?**
+ALB periodically sends health check requests to the configured endpoint (for example /health). A successful response means the instance is healthy.
 
 2. **What happens when an instance fails a health check?**
+ALB marks it unhealthy and stops sending traffic to it. Requests are automatically routed to healthy instances.
 
 3. **Why deploy instances across multiple Availability Zones?**
+To protect the application from data center failures and improve availability.
 
 4. **What is the purpose of the /health endpoint?**
+It provides a simple status check that allows the load balancer to verify that the application is running correctly.
 
 5. **How would you implement sticky sessions? When would you need them?**
+Sticky sessions use cookies to keep a user's requests on the same server. They are needed when user sessions are stored locally on instances, but modern applications usually use shared storage like Redis or databases instead.
 
 ## Bonus Challenges
 
