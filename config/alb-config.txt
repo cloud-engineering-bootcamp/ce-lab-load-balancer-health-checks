@@ -1,0 +1,20 @@
+Load Balancer Type: Application Load Balancer
+
+Name:
+web-alb
+
+Scheme:
+internet-facing
+
+Protocol:
+HTTP
+
+Port:
+80
+
+Availability Zones:
+eu-north-1a
+eu-north-1b
+
+Security Group:
+alb-sg
