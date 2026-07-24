@@ -19,7 +19,7 @@ In this lab, I created:
 
 ---
 
-## Prerequisites
+## Prerequisites (Configured from README.md file)
 
 The following environment variables must already be configured:
 
