@@ -1,0 +1,15 @@
+TG_ARN=$(aws elbv2 create-target-group \
+  --name web-servers-tg \
+  --protocol HTTP \
+  --port 80 \
+  --vpc-id $VPC_ID_ALB \
+  --health-check-protocol HTTP \
+  --health-check-path /health \
+  --health-check-interval-seconds 10 \
+  --health-check-timeout-seconds 5 \
+  --healthy-threshold-count 2 \
+  --unhealthy-threshold-count 2 \
+  --query 'TargetGroups[0].TargetGroupArn' --output text)
+
+echo "Target Group ARN: $TG_ARN"
+Target Group ARN: arn:aws:elasticloadbalancing:us-east-1:203637464233:targetgroup/web-servers-tg/1cc16a8fa31b7108

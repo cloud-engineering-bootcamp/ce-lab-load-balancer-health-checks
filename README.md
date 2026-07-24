@@ -2,7 +2,7 @@
 
 **Repository:** [https://github.com/cloud-engineering-bootcamp/ce-lab-load-balancer-health-checks](https://github.com/cloud-engineering-bootcamp/ce-lab-load-balancer-health-checks)
 
-**Activity Type:** Individual  
+**Activity Type:** Individual
 **Estimated Time:** 60-75 minutes
 
 ## Learning Objectives
@@ -17,6 +17,7 @@
 ## Your Task
 
 Build a highly available web application with load balancing:
+
 1. Launch 3 web servers across 2 AZs
 2. Create Application Load Balancer in public subnets
 3. Configure target group with health check endpoint
@@ -34,6 +35,7 @@ Create a **public** GitHub repository named `ce-lab-load-balancer` containing:
 ### Required Files
 
 **1. README.md**
+
 - Load balancer architecture explanation
 - Health check configuration and rationale
 - Testing methodology and results
@@ -41,22 +43,26 @@ Create a **public** GitHub repository named `ce-lab-load-balancer` containing:
 - Best practices learned
 
 **2. Application Code** (`app/` folder)
+
 - `server.js` or `app.py` - Simple web application
 - `/health` endpoint implementation
 - `index.html` - Homepage showing instance ID
 
 **3. Configuration** (`config/` folder)
+
 - `alb-config.txt` - Load balancer settings
 - `target-group-config.txt` - Target group details
 - `health-check-config.txt` - Health check parameters
 - `listener-rules.txt` - Routing configuration
 
 **4. Test Results** (`tests/` folder)
+
 - `load-distribution-test.md` - Traffic distribution analysis
 - `health-check-test.md` - Health check failover test
 - `test-commands.sh` - Curl/testing scripts used
 
 **5. Screenshots** (`screenshots/` folder)
+
 - ALB dashboard
 - Target group with healthy targets
 - Target group with one unhealthy target
@@ -110,6 +116,7 @@ aws elbv2 create-listener \
 ### Part 1: Prepare Web Server Script (10 min)
 
 **User Data Script** (Node.js version):
+
 ```bash
 #!/bin/bash
 yum update -y
@@ -181,6 +188,7 @@ nohup node server.js > server.log 2>&1 &
 ```
 
 **Alternative: Python + Flask:**
+
 ```bash
 #!/bin/bash
 yum update -y
@@ -233,6 +241,7 @@ nohup python3 app.py > app.log 2>&1 &
 ### Part 2: Create Security Groups (10 min)
 
 **ALB Security Group:**
+
 ```bash
 ALB_SG=$(aws ec2 create-security-group \
   --group-name alb-sg \
@@ -247,6 +256,7 @@ aws ec2 authorize-security-group-ingress \
 ```
 
 **Web Server Security Group:**
+
 ```bash
 WEB_SG=$(aws ec2 create-security-group \
   --group-name web-servers-sg \
@@ -263,6 +273,7 @@ aws ec2 authorize-security-group-ingress \
 ### Part 3: Launch EC2 Instances (15 min)
 
 **Launch Instance 1 (AZ-A):**
+
 ```bash
 INSTANCE_1=$(aws ec2 run-instances \
   --image-id ami-0c55b159cbfafe1f0 \
@@ -276,6 +287,7 @@ INSTANCE_1=$(aws ec2 run-instances \
 ```
 
 **Launch Instance 2 (AZ-A):**
+
 ```bash
 INSTANCE_2=$(aws ec2 run-instances \
   --image-id ami-0c55b159cbfafe1f0 \
@@ -289,6 +301,7 @@ INSTANCE_2=$(aws ec2 run-instances \
 ```
 
 **Launch Instance 3 (AZ-B):**
+
 ```bash
 INSTANCE_3=$(aws ec2 run-instances \
   --image-id ami-0c55b159cbfafe1f0 \
@@ -321,6 +334,7 @@ echo "Target Group ARN: $TG_ARN"
 ```
 
 **Register Instances:**
+
 ```bash
 aws elbv2 register-targets \
   --target-group-arn $TG_ARN \
@@ -369,6 +383,7 @@ echo "Listener created!"
 ### Part 7: Test Load Balancer (15 min)
 
 **Test 1: Basic Connectivity**
+
 ```bash
 # Wait for ALB to be active
 sleep 60
@@ -380,6 +395,7 @@ curl http://$ALB_DNS
 ```
 
 **Test 2: Load Distribution**
+
 ```bash
 # Make 20 requests and see distribution
 for i in {1..20}; do
@@ -394,6 +410,7 @@ done | sort | uniq -c
 ```
 
 **Test 3: Health Check Endpoint**
+
 ```bash
 curl http://$ALB_DNS/health
 
@@ -402,6 +419,7 @@ curl http://$ALB_DNS/health
 ```
 
 **Test 4: Simulate Instance Failure**
+
 ```bash
 # Stop one instance
 aws ec2 stop-instances --instance-ids $INSTANCE_1
@@ -422,6 +440,7 @@ done | sort | uniq -c
 ```
 
 **Test 5: Verify Failover**
+
 ```bash
 # Restart stopped instance
 aws ec2 start-instances --instance-ids $INSTANCE_1
@@ -438,18 +457,15 @@ aws elbv2 describe-target-health --target-group-arn $TG_ARN
 Answer in your README:
 
 1. **How does the load balancer know if an instance is healthy?**
-
 2. **What happens when an instance fails a health check?**
-
 3. **Why deploy instances across multiple Availability Zones?**
-
 4. **What is the purpose of the /health endpoint?**
-
 5. **How would you implement sticky sessions? When would you need them?**
 
-## Bonus Challenges
+## Bonus Challenges: NA
 
 **+5 points each:**
+
 - [ ] Implement HTTPS listener with ACM certificate
 - [ ] Add path-based routing (/api/* → different target group)
 - [ ] Configure connection draining (deregistration delay)
@@ -459,6 +475,7 @@ Answer in your README:
 ## Troubleshooting
 
 **Issue: Targets showing unhealthy**
+
 ```bash
 # Check:
 - [ ] Security group allows traffic from ALB
@@ -469,6 +486,7 @@ Answer in your README:
 ```
 
 **Issue: Can't access ALB**
+
 ```bash
 # Check:
 - [ ] ALB security group allows inbound port 80
@@ -478,6 +496,7 @@ Answer in your README:
 ```
 
 **Issue: Uneven load distribution**
+
 ```bash
 # This is normal! ALB uses least outstanding requests algorithm
 # Distribution won't be perfectly even
