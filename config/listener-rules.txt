@@ -1,0 +1,37 @@
+ aws elbv2 create-listener \
+  --load-balancer-arn $ALB_ARN \
+  --protocol HTTP \
+  --port 80 \
+  --default-actions Type=forward,TargetGroupArn=$TG_ARN
+
+echo "Listener created!"
+{
+    "Listeners": [
+        {
+            "ListenerArn": "arn:aws:elasticloadbalancing:us-east-1:203637464233:listener/app/web-alb/af75669d31f5e0a2/b39ca3d274628d72",
+            "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:203637464233:loadbalancer/app/web-alb/af75669d31f5e0a2",
+            "Port": 80,
+            "Protocol": "HTTP",
+            "DefaultActions": [
+                {
+                    "Type": "forward",
+                    "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:203637464233:targetgroup/web-servers-tg/1cc16a8fa31b7108",
+                    "ForwardConfig": {
+                        "TargetGroups": [
+                            {
+                                "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:203637464233:targetgroup/web-servers-tg/1cc16a8fa31b7108",
+                                "Weight": 1
+                            }
+                        ],
+                        "TargetGroupStickinessConfig": {
+                            "Enabled": false
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
+
+[3]+  Stopped                 aws elbv2 create-listener --load-balancer-arn $ALB_ARN --protocol HTTP --port 80 --default-actions Type=forward,TargetGroupArn=$TG_ARN
+Listener created!

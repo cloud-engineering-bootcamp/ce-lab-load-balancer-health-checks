@@ -1,0 +1,18 @@
+ALB_ARN=$(aws elbv2 create-load-balancer \
+  --name web-alb \
+  --subnets $PUBLIC_SUBNET_1 $PUBLIC_SUBNET_2 \
+  --security-groups $ALB_SG \
+  --scheme internet-facing \
+  --type application \
+  --query 'LoadBalancers[0].LoadBalancerArn' --output text)
+
+echo "ALB ARN: $ALB_ARN"
+
+# Get ALB DNS name
+ALB_DNS=$(aws elbv2 describe-load-balancers \
+  --load-balancer-arns $ALB_ARN \
+  --query 'LoadBalancers[0].DNSName' --output text)
+
+echo "ALB DNS: $ALB_DNS"
+ALB ARN: arn:aws:elasticloadbalancing:us-east-1:203637464233:loadbalancer/app/web-alb/af75669d31f5e0a2
+ALB DNS: web-alb-1575151601.us-east-1.elb.amazonaws.com

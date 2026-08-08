@@ -1,0 +1,30 @@
+hxxxx@xxx:~/Ironhack/Week3/LM3_03/ce-lab-load-balancer-health-checks$ aws elbv2 describe-target-health \
+  --target-group-arn $TG_ARN \
+  --query 'TargetHealthDescriptions[*].[Target.Id,TargetHealth.State]' \
+  --output table
+--------------------------------------
+|        DescribeTargetHealth        |
++----------------------+-------------+
+|  i-068b1fe0ff10842c8 |  healthy    |
+|  i-06a46eee5a7e17527 |  unhealthy  |
+|  i-019b85270f2ea5b3e |  healthy    |
++----------------------+-------------+
+hxxx@xxxx:~/Ironhack/Week3/LM3_03/ce-lab-load-balancer-health-checks$ aws elbv2 describe-target-health \
+  --target-group-arn "$TG_ARN" \
+  --query "TargetHealthDescriptions[?TargetHealth.State=='healthy'].[Target.Id,TargetHealth.State]" \
+  --output table
+------------------------------------
+|       DescribeTargetHealth       |
++----------------------+-----------+
+|  i-068b1fe0ff10842c8 |  healthy  |
+|  i-019b85270f2ea5b3e |  healthy  |
++----------------------+-----------+
+hxxx@xxx:~/Ironhack/Week3/LM3_03/ce-lab-load-balancer-health-checks$ aws elbv2 describe-target-health \
+  --target-group-arn "$TG_ARN" \
+  --query "TargetHealthDescriptions[?TargetHealth.State=='unhealthy'].[Target.Id,TargetHealth.State]" \
+  --output table
+--------------------------------------
+|        DescribeTargetHealth        |
++----------------------+-------------+
+|  i-06a46eee5a7e17527 |  unhealthy  |
++----------------------+-------------+
